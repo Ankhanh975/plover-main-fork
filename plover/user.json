@@ -97,7 +97,7 @@
 "SUF/*ER": "suffer",
 "S-BG": "system",
 "S-BD": "somebody",
-"S-S": "{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}",
+"S-S": "{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{#BackSpace}{PLOVER:CLEAR_TRANSLATOR_STATE}",
 "S-D": "somebody",
 "T/-S": "it is",
 "TKPW/PHAEUL": "gmail",

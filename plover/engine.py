@@ -542,6 +542,8 @@ class StenoEngine:
             self._trigger_hook("lookup")
         elif command_name == "suggestions":
             self._trigger_hook("suggestions")
+        elif command_name == "clear_translator_state":
+            self.clear_translator_state()
         else:
             command_fn = registry.get_plugin("command", command_name).obj
             command_fn(self, command_args[0] if command_args else "")

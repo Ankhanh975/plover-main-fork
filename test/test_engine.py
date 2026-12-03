@@ -196,6 +196,37 @@ def test_disable_multistroke_outlines_config(engine):
     engine.join()
 
 
+def test_clear_translator_state_command(engine):
+    engine.load_config()
+    engine.start()
+    engine.output = True
+    dictionary = StenoDictionary()
+    dictionary[("T",)] = "first"
+    dictionary[("S-S",)] = (
+        "{#BackSpace}" * 15 + "{PLOVER:CLEAR_TRANSLATOR_STATE}"
+    )
+    dictionary[("T", "K")] = "multi-stroke"
+    dictionary[("K",)] = "single-stroke"
+    engine._dictionaries.set_dicts([dictionary])
+    engine._keyboard_emulation.send_key_combination = mock.Mock()
+
+    engine._translator.translate(Stroke.from_steno("T"))
+    assert engine.translator_state.translations
+
+    engine._translator.translate(Stroke.from_steno("S-S"))
+
+    assert not engine.translator_state.translations
+    assert engine._keyboard_emulation.send_key_combination.call_count == 15
+
+    engine._translator.translate(Stroke.from_steno("K"))
+    assert [
+        translation.english for translation in engine.translator_state.translations
+    ] == ["single-stroke"]
+
+    engine.quit()
+    engine.join()
+
+
 def test_load_config_resets_disable_multistroke_outlines(engine):
     engine._config["disable_multistroke_outlines"] = True
     engine._config.save()
